@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Nations dashboard</title>
+    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <header class="site-header">
+        <img class="logo" src="unlogo.png" alt="United Nations logo" width="68" height="68">
+        <div class="title-block">
+            <h1>United Nations dashboard</h1>
+        </div>
+        <form id="search-form" class="search">
+            <label class="visually-hidden" for="query">Search words</label>
+            <input id="query" name="query" type="search" value="lead azide Illinois" autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+        <div class="filters">
+            <label>Country
+                <select id="filter-country">
+                    <option value="us" selected>United States</option>
+                </select>
+            </label>
+            <label>Region
+                <select id="filter-region">
+                    <optgroup label="Iowa — blast site and emergency counties">
+                        <option value="plant" selected>Middletown plant, Des Moines County</option>
+                        <option value="des-moines">Des Moines County</option>
+                        <option value="lee">Lee County</option>
+                        <option value="van-buren">Van Buren County</option>
+                    </optgroup>
+                    <optgroup label="Missouri — forecast plume path">
+                        <option value="ne-missouri">Northeast Missouri</option>
+                    </optgroup>
+                    <optgroup label="Illinois — 20-mile alert only">
+                        <option value="henderson">Henderson County</option>
+                    </optgroup>
+                    <option value="all">All of these areas</option>
+                </select>
+            </label>
+            <label>Time
+                <select id="filter-time">
+                    <option value="all" selected>Any time</option>
+                    <option value="2026-11-20">Nov 20, noon CST — cancelled</option>
+                    <option value="2026-11-23">Nov 23 — cancelled</option>
+                    <option value="2026-11-24">Nov 24 — emergency order</option>
+                    <option value="2026-11-25">Nov 25, 9:00 a.m. CST — detonation</option>
+                    <option value="2026-11-26">Nov 26 — monitoring afterward</option>
+                    <option value="event">Nov 24–26</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <div class="status-bar">
+        <p id="status" class="status" aria-live="polite"></p>
+        <p class="counts-label">On this page</p>
+        <div class="counts">
+            <p class="count"><strong id="count-articles">–</strong> <span>Articles</span></p>
+            <p class="count"><strong id="count-news">–</strong> <span>News</span></p>
+            <p class="count"><strong id="count-media">–</strong> <span>Pictures and posts</span></p>
+        </div>
+    </div>
+
+    <main class="board">
+        <section class="card map-panel" id="map-card" aria-labelledby="map-title">
+            <div class="card-head">
+                <div>
+                    <h2 id="map-title">Satellite</h2>
+                    <p class="source" id="map-source">Esri close-up of the Iowa Army Ammunition Plant</p>
+                </div>
+                <div class="quick" id="map-switch">
+                    <button type="button" class="active" data-layer="close">Close-up</button>
+                    <button type="button" data-layer="before">Nov 24</button>
+                    <button type="button" data-layer="day">Nov 25</button>
+                    <button type="button" data-layer="after">Nov 26</button>
+                </div>
+            </div>
+            <div id="map"></div>
+            <div class="map-foot">
+                <div class="weather-block" id="weather-card">
+                    <h2 id="weather-title">Weather</h2>
+                    <p class="source" id="weather-source">Open-Meteo</p>
+                    <div id="weather" class="results"></div>
+                </div>
+                <div class="finding">
+                    <h2>Official report</h2>
+                    <p>
+                        Overhead checks reported no building damage and no airborne lead on the first monitors. Smoke drifted south.
+                        <a href="https://epa.illinois.gov/iowa-plant-updates.html" target="_blank" rel="noopener">Illinois EPA</a>
+                        <a href="https://www.epa.gov/newsreleases/epa-provides-update-sampling-following-yesterdays-controlled-detonation-iowa-army" target="_blank" rel="noopener">U.S. EPA</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card pictures-panel" id="pictures-card" aria-labelledby="pictures-title">
+            <div class="card-head">
+                <div>
+                    <h2 id="pictures-title">Pictures</h2>
+                    <p class="source" id="pictures-source">NASA</p>
+                </div>
+            </div>
+            <div id="pictures" class="results pictures"></div>
+        </section>
+
+        <div class="reading">
+            <section class="card" id="articles-card" aria-labelledby="articles-title">
+                <h2 id="articles-title">Articles</h2>
+                <p class="source">Wikipedia</p>
+                <div id="articles" class="results"></div>
+            </section>
+
+            <section class="card" id="news-card" aria-labelledby="news-title">
+                <h2 id="news-title">News</h2>
+                <p class="source" id="news-source">News search</p>
+                <div id="news" class="results"></div>
+            </section>
+
+            <section class="card" id="posts-card" aria-labelledby="posts-title">
+                <h2 id="posts-title">Social posts</h2>
+                <p class="source" id="posts-source">Mastodon</p>
+                <div id="posts" class="results posts"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js?v=16"></script>
+</body>
+</html>
