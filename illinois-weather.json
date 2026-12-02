@@ -1,0 +1,31 @@
+{
+  "source": "Open-Meteo",
+  "api": "https://api.open-meteo.com/v1/forecast",
+  "place": "Nauvoo, Illinois",
+  "latitude": 40.555,
+  "longitude": -91.399,
+  "note": "Weather only. This is not a lead or air-quality reading. Nauvoo is in western Illinois, near the Iowa border.",
+  "detonation": "November 25, 2026 at 9:00 a.m. Central Time",
+  "before": {
+    "date": "2026-11-24",
+    "low_f": 24.6,
+    "high_f": 36.3,
+    "average_wind_mph": 5.2,
+    "rain_mm": 0
+  },
+  "at_detonation": {
+    "time": "2026-11-25T09:00",
+    "temperature_f": 32.0,
+    "wind_mph": 11.5,
+    "wind_from": "northeast",
+    "wind_direction_degrees": 37,
+    "rain_mm": 0
+  },
+  "after": {
+    "date": "2026-11-26",
+    "low_f": 34.4,
+    "high_f": 38.3,
+    "average_wind_mph": 16.4,
+    "rain_mm": 2.4
+  }
+}
